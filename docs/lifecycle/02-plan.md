@@ -1,0 +1,2 @@
+# Plan • approved for Build
+Review [system and UI](../architecture/SYSTEM_DESIGN.md), [contract](../architecture/API_DESIGN.md), [AI workflow](../architecture/AI_WORKFLOW.md), [risks](../security/THREAT_MODEL.md), [decision](../decisions/001-scope.md) and [roadmap](../ROADMAP.md). Open decisions include dependencies, live usage budget, model selection and hosting. Build started with owner approval.

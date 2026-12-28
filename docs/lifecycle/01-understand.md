@@ -1,0 +1,2 @@
+# Understand
+See [problem](../product/PROBLEM_STATEMENT.md), [requirements](../product/REQUIREMENTS.md) and [journeys](../product/USER_JOURNEYS.md). Full report in the first ScamLens chat response. New empty folder, no existing Git repository. Owner confirmed 26 December 2026 workshop and OpenAI preference and directed work to continue. Progression inferred from that instruction. Competition form and exact eligibility rules remain unverified. No interviews or measured outcomes.

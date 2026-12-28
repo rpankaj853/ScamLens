@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.local
+.private/
+node_modules/
+dist/
+.venv/
+__pycache__/
+.DS_Store
+
+# Local challenge materials and raw session notes
+/docs/MASTER_SPEC.md
+/docs/codex-evidence/INDEX.md
+/docs/lifecycle/03-build.md
+/frontend/test-results/
+/frontend/playwright-report/
