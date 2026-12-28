@@ -6,6 +6,7 @@ from link_review import URL_PATTERN
 
 PATTERNS = (
     URL_PATTERN,
+    r"(?<!\w)(?:cvv|सीवीवी)\s*(?:(?:is|है|[:=-])\s*)?(?P<value>\d(?:[ -]?\d){2,3})(?!\d)",
     r"[\w.+-]+@[\w.-]+",
     r"\b[a-z]{5}\d{4}[a-z]\b",
     r"\+?\d(?:[ .()-]?\d){3,}",
