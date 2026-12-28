@@ -1,0 +1,74 @@
+{
+  "model": "gpt-4.1-mini-2025-04-14",
+  "seconds": 4.712,
+  "usage": {
+    "input_tokens": 563,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 147,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 710
+  },
+  "output": {
+    "decisions": [
+      {
+        "position": 0,
+        "risk": "suspicious",
+        "category": "qr"
+      },
+      {
+        "position": 1,
+        "risk": "low_risk",
+        "category": "other"
+      },
+      {
+        "position": 2,
+        "risk": "low_risk",
+        "category": "other"
+      },
+      {
+        "position": 3,
+        "risk": "inconclusive",
+        "category": "other"
+      },
+      {
+        "position": 4,
+        "risk": "low_risk",
+        "category": "other"
+      },
+      {
+        "position": 5,
+        "risk": "high_risk",
+        "category": "job"
+      },
+      {
+        "position": 6,
+        "risk": "low_risk",
+        "category": "other"
+      },
+      {
+        "position": 7,
+        "risk": "low_risk",
+        "category": "power"
+      },
+      {
+        "position": 8,
+        "risk": "low_risk",
+        "category": "payment"
+      },
+      {
+        "position": 9,
+        "risk": "high_risk",
+        "category": "job"
+      }
+    ]
+  }
+}

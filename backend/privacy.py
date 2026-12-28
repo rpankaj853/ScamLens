@@ -2,8 +2,10 @@
 
 import re
 
+from link_review import URL_PATTERN
+
 PATTERNS = (
-    r"(?:https?://|www\.)[^\s<>]+",
+    URL_PATTERN,
     r"[\w.+-]+@[\w.-]+",
     r"\b[a-z]{5}\d{4}[a-z]\b",
     r"\+?\d(?:[ .()-]?\d){3,}",

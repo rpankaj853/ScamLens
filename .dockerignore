@@ -1,0 +1,12 @@
+**
+!backend/
+backend/**
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/*.py
+backend/test*.py
+backend/conftest.py
+backend/compare*.py
+backend/evaluate.py
+backend/validate*.py
+backend/readiness.py

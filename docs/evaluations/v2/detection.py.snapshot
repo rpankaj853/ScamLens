@@ -1,0 +1,50 @@
+"""Additional patterns operate on original text to retain Unicode offsets."""
+
+import re
+
+EXTRA = {
+    "credential": (
+        r"\b(?:send|share|forward|read out|tell|provide|enter|disclose|give|reply with|needs?)\s+(?:(?:me|your|us|the|my|bank|upi|sms|login|verification|security)\s+){0,4}(?:o[\s.\-\u200c\u200b]{0,3}t[\s.\-\u200c\u200b]{0,3}p|one[ -]time (?:password|code|passcode)|passcode|cvv|pin|password|code)\b"
+        r"|(?:otp|password|pin|cvv|passcode|verification code)\s+(?:bata do|bhej do|chahiye|daalo|share karna|bol do|send karo)\b"
+        r"|(?:कोड|पासवर्ड|पिन|ओ\s*टी\s*पी|सीवीवी|तीन अंक)\s+(?:मुझे |हमें )?(?:बताओ|बताएँ|भेजो|भेजें|चाहिए|दर्ज करें|डालें)"
+    ),
+    "kyc": r"\b(?:pan|aadhaar|aadhar|passport) (?:card )?(?:scan|photo|copy)\b|(?:पैन|आधार) (?:कार्ड )?(?:की )?(?:फोटो|कॉपी)",
+    "payment": r"\b(?:recharge|top up) (?:your |the )?(?:task|work|earnings) wallet|(?:task|टास्क) (?:wallet|वॉलेट) (?:recharge|रिचार्ज)|(?:fee|fees|paise) (?:do|bhej do|transfer karo)\b|(?:शुल्क|फ़ीस) (?:भेजें|जमा करें)",
+    "qr": r"\b(?:approve|accept) (?:the |a |this )?collect request|collect request (?:approve|accept)|कलेक्ट अनुरोध स्वीकार",
+    "install": r"\b(?:install|download) (?:a |the )?screen[ -]shar(?:e|ing) app|screen share app (?:lagao|install)|स्क्रीन साझा करने वाला ऐप (?:लगाकर|लगाएँ)",
+    "returns": r"\b(?:paisa|paise) double\b|(?:दोगुना|दुगुना) मुनाफा",
+}
+
+
+def excluded(key: str, before: str, after: str) -> bool:
+    left = before[-90:].casefold()
+    right = after[:65].casefold()
+    if key == "pressure":
+        return bool(re.match(r"\s+(?:care|clinic|ward|department)\b", right))
+    if key == "threat":
+        return bool(
+            re.search(r"(?:at (?:your|my) request|as requested|on request)", right)
+        )
+    if key == "arrest":
+        return bool(
+            re.match(r"\s+(?:awareness|scams?\b|से बचाव|fraud awareness)", right)
+        )
+    if key == "kyc":
+        return bool(
+            re.match(r"\s+(?:complete[d]?\b|successful|ho gaya|पूरा|सफल)", right)
+        )
+    if key == "returns" and re.match(r"\s+(?:nahi|नहीं)", right):
+        return True
+    if key not in {"credential", "payment", "install", "qr", "returns"}:
+        return False
+    if re.search(
+        r"\b(?:never|do not|don't|don’t|won't|will not|avoid)\s+(?:ever\s+)?(?:ask|request|require|tell)(?:\s+(?:you|anyone|customers|to|for)){0,4}\s+$",
+        left,
+    ):
+        return True
+    return bool(
+        re.search(
+            r"\b(?:never|do not|don't|don’t|not to|must not|avoid|no)\s+(?:ever\s+)?$",
+            left,
+        )
+    )

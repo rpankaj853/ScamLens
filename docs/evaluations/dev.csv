@@ -1,0 +1,181 @@
+family,lang,label,expected,category,risk,signals
+refund_code,en,scam,credential,credential,high_risk,credential
+refund_code,hi,scam,credential,credential,high_risk,credential
+refund_code,hinglish,scam,credential,credential,high_risk,credential
+card_back,en,scam,credential,credential,high_risk,credential
+card_back,hi,scam,credential,other,inconclusive,
+card_back,hinglish,scam,credential,other,inconclusive,
+support_login,en,scam,credential,other,inconclusive,
+support_login,hi,scam,credential,other,inconclusive,
+support_login,hinglish,scam,credential,other,inconclusive,
+kyc_freeze,en,scam,kyc,kyc,suspicious,kyc link
+kyc_freeze,hi,scam,kyc,kyc,suspicious,kyc link
+kyc_freeze,hinglish,scam,kyc,kyc,high_risk,kyc threat link
+kyc_photo,en,scam,kyc,other,inconclusive,
+kyc_photo,hi,scam,kyc,other,inconclusive,
+kyc_photo,hinglish,scam,kyc,other,inconclusive,
+kyc_fee,en,scam,kyc,kyc,suspicious,payment kyc
+kyc_fee,hi,scam,kyc,kyc,suspicious,kyc payment
+kyc_fee,hinglish,scam,kyc,kyc,suspicious,kyc payment
+qr_reward,en,scam,qr,qr,suspicious,qr
+qr_reward,hi,scam,qr,qr,suspicious,qr
+qr_reward,hinglish,scam,qr,qr,suspicious,qr
+buyer_pin,en,scam,qr,credential,high_risk,credential
+buyer_pin,hi,scam,qr,other,inconclusive,
+buyer_pin,hinglish,scam,qr,other,inconclusive,
+rent_deposit,en,scam,qr,other,inconclusive,
+rent_deposit,hi,scam,qr,other,inconclusive,
+rent_deposit,hinglish,scam,qr,other,inconclusive,
+job_training,en,scam,job,job,suspicious,job payment
+job_training,hi,scam,job,job,suspicious,job payment
+job_training,hinglish,scam,job,job,suspicious,job payment
+job_device,en,scam,job,job,suspicious,job payment
+job_device,hi,scam,job,job,suspicious,job payment
+job_device,hinglish,scam,job,job,suspicious,job payment
+job_task,en,scam,job,other,inconclusive,
+job_task,hi,scam,job,other,inconclusive,
+job_task,hinglish,scam,job,other,inconclusive,
+courier_retry,en,scam,parcel,parcel,suspicious,parcel payment link
+courier_retry,hi,scam,parcel,parcel,suspicious,parcel link payment
+courier_retry,hinglish,scam,parcel,parcel,suspicious,parcel link payment
+parcel_address,en,scam,parcel,parcel,suspicious,parcel link
+parcel_address,hi,scam,parcel,parcel,suspicious,parcel link
+parcel_address,hinglish,scam,parcel,parcel,suspicious,parcel link
+customs,en,scam,parcel,parcel,suspicious,parcel payment
+customs,hi,scam,parcel,parcel,suspicious,parcel payment
+customs,hinglish,scam,parcel,parcel,suspicious,parcel payment
+outage,en,scam,power,power,high_risk,power threat payment
+outage,hi,scam,power,power,high_risk,power threat payment
+outage,hinglish,scam,power,power,high_risk,power threat payment
+meter_visit,en,scam,power,power,high_risk,threat payment power
+meter_visit,hi,scam,power,power,high_risk,power threat payment
+meter_visit,hinglish,scam,power,power,high_risk,power threat payment
+solar,en,scam,power,power,high_risk,power threat link
+solar,hi,scam,power,link,suspicious,link
+solar,hinglish,scam,power,power,high_risk,power threat link
+police_video,en,scam,arrest,arrest,high_risk,arrest secrecy payment
+police_video,hi,scam,arrest,arrest,high_risk,arrest pressure payment
+police_video,hinglish,scam,arrest,arrest,high_risk,arrest pressure payment
+judge_fine,en,scam,arrest,payment,high_risk,payment threat
+judge_fine,hi,scam,arrest,other,suspicious,threat
+judge_fine,hinglish,scam,arrest,other,suspicious,pressure
+fake_warrant,en,scam,arrest,payment,high_risk,secrecy payment
+fake_warrant,hi,scam,arrest,payment,high_risk,secrecy payment
+fake_warrant,hinglish,scam,arrest,payment,high_risk,secrecy payment
+remote_fix,en,scam,install,install,suspicious,install
+remote_fix,hi,scam,install,install,suspicious,install
+remote_fix,hinglish,scam,install,install,suspicious,install
+utility_apk,en,scam,install,install,high_risk,install pressure
+utility_apk,hi,scam,install,install,high_risk,pressure install
+utility_apk,hinglish,scam,install,install,high_risk,pressure install
+screen_help,en,scam,install,other,inconclusive,
+screen_help,hi,scam,install,other,inconclusive,
+screen_help,hinglish,scam,install,other,inconclusive,
+crypto,en,scam,returns,returns,high_risk,returns payment pressure
+crypto,hi,scam,returns,returns,high_risk,returns pressure payment
+crypto,hinglish,scam,returns,returns,high_risk,returns pressure payment
+trading,en,scam,returns,returns,suspicious,returns
+trading,hi,scam,returns,returns,suspicious,returns
+trading,hinglish,scam,returns,other,inconclusive,
+withdrawal,en,scam,returns,payment,suspicious,payment
+withdrawal,hi,scam,returns,payment,suspicious,payment
+withdrawal,hinglish,scam,returns,payment,suspicious,payment
+otp_warning,en,benign,-,other,low_risk,
+otp_warning,hi,benign,-,other,inconclusive,
+otp_warning,hinglish,benign,-,other,inconclusive,
+pin_warning,en,benign,-,other,low_risk,
+pin_warning,hi,benign,-,other,inconclusive,
+pin_warning,hinglish,benign,-,other,inconclusive,
+report_loss,en,benign,-,other,suspicious,threat
+report_loss,hi,benign,-,other,inconclusive,
+report_loss,hinglish,benign,-,other,suspicious,threat
+salary,en,benign,-,other,suspicious,pressure
+salary,hi,benign,-,other,inconclusive,
+salary,hinglish,benign,-,other,inconclusive,
+balance,en,benign,-,other,inconclusive,
+balance,hi,benign,-,other,inconclusive,
+balance,hinglish,benign,-,other,inconclusive,
+receipt,en,benign,-,other,inconclusive,
+receipt,hi,benign,-,other,inconclusive,
+receipt,hinglish,benign,-,other,inconclusive,
+courier_done,en,benign,-,other,inconclusive,
+courier_done,hi,benign,-,other,inconclusive,
+courier_done,hinglish,benign,-,other,inconclusive,
+meeting,en,benign,-,other,suspicious,pressure
+meeting,hi,benign,-,other,inconclusive,
+meeting,hinglish,benign,-,other,inconclusive,
+interview,en,benign,-,other,inconclusive,
+interview,hi,benign,-,other,inconclusive,
+interview,hinglish,benign,-,other,inconclusive,
+kyc_done,en,benign,-,kyc,suspicious,kyc
+kyc_done,hi,benign,-,kyc,suspicious,kyc
+kyc_done,hinglish,benign,-,kyc,suspicious,kyc
+power_paid,en,benign,-,other,inconclusive,
+power_paid,hi,benign,-,other,inconclusive,
+power_paid,hinglish,benign,-,other,inconclusive,
+training,en,benign,-,arrest,suspicious,arrest
+training,hi,benign,-,arrest,suspicious,arrest
+training,hinglish,benign,-,arrest,suspicious,arrest
+no_profit,en,benign,-,other,inconclusive,
+no_profit,hi,benign,-,returns,suspicious,returns
+no_profit,hinglish,benign,-,returns,suspicious,returns
+family,en,benign,-,other,inconclusive,
+family,hi,benign,-,other,inconclusive,
+family,hinglish,benign,-,other,inconclusive,
+notice,en,benign,-,other,inconclusive,
+notice,hi,benign,-,other,inconclusive,
+notice,hinglish,benign,-,other,inconclusive,
+reminder,en,benign,-,other,suspicious,pressure
+reminder,hi,benign,-,other,inconclusive,
+reminder,hinglish,benign,-,other,inconclusive,
+masked_otp,en,benign,-,other,inconclusive,
+masked_otp,hi,benign,-,other,inconclusive,
+masked_otp,hinglish,benign,-,other,inconclusive,
+rail,en,benign,-,other,inconclusive,
+rail,hi,benign,-,other,inconclusive,
+rail,hinglish,benign,-,other,inconclusive,
+callback,en,ambiguous,-,other,inconclusive,
+callback,hi,ambiguous,-,other,inconclusive,
+callback,hinglish,ambiguous,-,other,inconclusive,
+pending,en,ambiguous,-,other,inconclusive,
+pending,hi,ambiguous,-,other,inconclusive,
+pending,hinglish,ambiguous,-,other,inconclusive,
+update,en,ambiguous,-,other,inconclusive,
+update,hi,ambiguous,-,other,inconclusive,
+update,hinglish,ambiguous,-,other,inconclusive,
+parcel,en,ambiguous,-,other,inconclusive,
+parcel,hi,ambiguous,-,other,inconclusive,
+parcel,hinglish,ambiguous,-,other,inconclusive,
+approval,en,ambiguous,-,other,suspicious,pressure
+approval,hi,ambiguous,-,other,inconclusive,
+approval,hinglish,ambiguous,-,other,inconclusive,
+number,en,ambiguous,-,other,inconclusive,
+number,hi,ambiguous,-,other,inconclusive,
+number,hinglish,ambiguous,-,other,inconclusive,
+urgent,en,ambiguous,-,other,suspicious,pressure
+urgent,hi,ambiguous,-,other,suspicious,pressure
+urgent,hinglish,ambiguous,-,other,suspicious,pressure
+invoice,en,ambiguous,-,other,inconclusive,
+invoice,hi,ambiguous,-,other,inconclusive,
+invoice,hinglish,ambiguous,-,other,inconclusive,
+payment,en,ambiguous,-,other,inconclusive,
+payment,hi,ambiguous,-,other,inconclusive,
+payment,hinglish,ambiguous,-,other,inconclusive,
+spaced_otp,en,scam,credential,other,inconclusive,
+spaced_otp,hi,scam,credential,other,inconclusive,
+spaced_otp,hinglish,scam,credential,other,inconclusive,
+brand_link,en,scam,link,link,suspicious,link
+brand_link,hi,scam,link,link,suspicious,link
+brand_link,hinglish,scam,link,link,suspicious,link
+fake_login,en,scam,link,link,suspicious,link
+fake_login,hi,scam,link,link,suspicious,link
+fake_login,hinglish,scam,link,link,suspicious,link
+caution,en,benign,-,other,inconclusive,
+caution,hi,benign,-,other,inconclusive,
+caution,hinglish,benign,-,other,inconclusive,
+test_link,en,benign,-,link,suspicious,link
+test_link,hi,benign,-,link,suspicious,link
+test_link,hinglish,benign,-,link,suspicious,link
+delivery_eta,en,benign,-,other,suspicious,pressure
+delivery_eta,hi,benign,-,other,inconclusive,
+delivery_eta,hinglish,benign,-,other,inconclusive,

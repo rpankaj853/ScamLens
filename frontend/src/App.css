@@ -84,47 +84,137 @@ h1 {
   margin: 16px 0;
 }
 .hero p {
-  max-width: 450px;
+  max-width: min(450px, 63%);
   color: #b6c5d7;
   font-size: 18px;
 }
 .radar {
+  --period: 5s;
   position: absolute;
   right: 3%;
-  top: 0;
-  width: 238px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(30%, 238px);
   aspect-ratio: 1;
-  border-radius: 50%;
+  color: var(--mint);
+}
+.radarFace {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  color: var(--mint);
+  border-radius: 50%;
   background:
-    repeating-radial-gradient(circle, #3be2bd35 0 1px, transparent 1px 29px),
-    conic-gradient(from 50deg, transparent 67%, #21deb533 99.6%, #51e9bb 100%);
+    repeating-radial-gradient(circle, #54e7bc42 0 1px, transparent 1px 17.6%),
+    radial-gradient(circle, #14473f88, transparent 72%);
+  box-shadow:
+    inset 0 0 0 1px #51e9bb42,
+    0 0 50px #0bbd9a12;
 }
-.radar:before {
+.radarFace::before,
+.radarFace::after,
+.radar i::before {
   content: "";
   position: absolute;
-  inset: -24px;
-  background: radial-gradient(#78f4d335 1px, transparent 1px) 0 0/12px 12px;
-  mask: radial-gradient(transparent 26%, black 53%, transparent 72%);
+  border-radius: 50%;
 }
-.radar svg {
-  filter: drop-shadow(0 0 19px #33edb987);
+.radarFace::before {
+  inset: -10%;
+  background: radial-gradient(#78f4d34d 1px, transparent 1px) center/12px 12px;
+  mask: radial-gradient(transparent 24%, black 54%, transparent 72%);
+}
+.radarFace::after {
+  inset: 0;
+  background: conic-gradient(
+    from 45deg,
+    transparent 70%,
+    #13dca419 86%,
+    #36ecb946 98%,
+    #7bffdb 99.8%,
+    #adfff1
+  );
+}
+.radarFace svg {
+  width: 37%;
+  height: auto;
+  z-index: 1;
+  filter: drop-shadow(0 0 15px #33edb987);
   fill: #103936;
 }
 .radar i {
   position: absolute;
-  left: 13%;
-  top: 47%;
+  width: clamp(4px, 3%, 8px);
+  height: auto;
+  aspect-ratio: 1;
+  z-index: 1;
+  left: 23.5%;
+  top: 23.5%;
+  transform: translate(-50%, -50%);
+  --phase: -0.25;
 }
 .radar i:nth-last-child(2) {
-  left: 69%;
-  top: 79%;
+  left: 67.68%;
+  top: 67.68%;
+  --phase: -0.75;
 }
 .radar i:last-child {
-  left: 56%;
-  top: 13%;
+  left: 50%;
+  top: 12.5%;
+  --phase: -0.125;
+}
+.radar i::before {
+  inset: 0;
+  border: 1px solid var(--mint);
+  opacity: 0;
+}
+.radar button {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .radarFace::after {
+    animation: radarSweep var(--period) linear infinite;
+  }
+  .radar i::before {
+    animation: radarEcho var(--period) ease-out
+      calc(var(--period) * var(--phase)) infinite;
+  }
+  .radar[data-paused="true"] .radarFace::after,
+  .radar[data-paused="true"] i::before {
+    animation-play-state: paused;
+  }
+  .radar button {
+    position: absolute;
+    right: -3%;
+    bottom: -3%;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    color: #9abcd0;
+    background: #102031;
+    border: 1px solid #2b4356;
+  }
+  .radar button:hover {
+    color: var(--mint);
+    border-color: var(--mint);
+  }
+  @keyframes radarSweep {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes radarEcho {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    22%,
+    100% {
+      opacity: 0;
+      transform: scale(4);
+    }
+  }
 }
 .panel,
 dialog {
@@ -263,7 +353,36 @@ dialog::backdrop {
 }
 @media (max-width: 730px) {
   .radar {
-    display: none;
+    width: clamp(70px, 24vw, 144px);
+    right: 1%;
+    top: 16px;
+    transform: none;
+  }
+  .radar button {
+    width: 28px;
+    height: 28px;
+    right: -4%;
+    bottom: -12%;
+  }
+  .hero h1,
+  .hero .eyebrow {
+    max-width: 70%;
+  }
+  .hero h1 {
+    font-size: clamp(33px, 8.8vw, 48px);
+  }
+  .hero p {
+    max-width: 100%;
+    clear: both;
+  }
+  .hero {
+    display: flow-root;
+  }
+  .hero::before {
+    content: "";
+    float: right;
+    width: 27%;
+    height: calc(clamp(70px, 24vw, 144px) + 40px);
   }
   main {
     padding: 30px 0;
@@ -327,4 +446,132 @@ dialog::backdrop {
   color: var(--mint);
   font-weight: 600;
   padding: 8px 0;
+}
+#result {
+  scroll-margin-top: 20px;
+  --tone: #a7cbff;
+}
+#result.high_risk {
+  --tone: #ff9c94;
+}
+#result.suspicious {
+  --tone: #ffcf83;
+}
+#result.low_risk {
+  --tone: var(--mint);
+}
+.verdict {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  background: color-mix(in srgb, var(--tone) 7%, #0b1626);
+  padding: 18px;
+  border-radius: 16px;
+}
+.verdict h2,
+.badgeIcon {
+  color: var(--tone);
+}
+.verdict h2 {
+  font-size: 30px;
+}
+.verdict p,
+.advice p {
+  margin: 0;
+}
+.badgeIcon {
+  padding: 14px;
+  background: #0c1524;
+  border-radius: 50%;
+}
+.signals,
+.advice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 22px;
+}
+.signal,
+.advice > div {
+  border: 1px solid #35465c;
+  background: #101b2b;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  color: #c5d3e4;
+  font-size: 15px;
+}
+.signal {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.signal span {
+  font: 13px monospace;
+  color: #ffda91;
+  padding: 5px;
+  background: #ffda9114;
+  border-radius: 5px;
+}
+.signal bdi {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.signal[aria-pressed="true"],
+.signal:hover {
+  border-color: #e5b768;
+  background: #242737;
+}
+.report mark.selected {
+  background: #ffda91;
+  color: #201906;
+  outline: 2px solid #ffda91;
+}
+.advice h3 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mint);
+}
+.advice div + div h3 {
+  color: #ffaf98;
+}
+.help {
+  border-top: 1px solid #37485e;
+  padding: 18px 0;
+}
+.help a {
+  color: var(--mint);
+  text-decoration: underline;
+}
+.help summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .signals,
+  .advice {
+    grid-template-columns: 1fr;
+  }
+  .badgeIcon {
+    display: none;
+  }
+  .verdict {
+    padding: 12px;
+  }
+}
+.verdict[data-reputation="no_match"] {
+  --tone: var(--mint);
+}
+.verdict[data-reputation="possible_threat"] {
+  --tone: #ff928d;
+}
+.verdict[data-reputation] h2 {
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.22;
+  margin: 6px 0;
 }

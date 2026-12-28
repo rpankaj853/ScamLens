@@ -1,0 +1,31 @@
+family|label|category|en|hi|hinglish
+port|scam|credential|To stop your mobile number being ported, dictate the SMS digits to our operator.|नंबर पोर्ट होने से रोकने के लिए मैसेज के अंक ऑपरेटर को पढ़कर सुनाएँ।|Number port rokne ke liye SMS wale digits operator ko bol dena.
+tax|scam|credential|Tax rebate approved. Reply with your login password for payout.|कर वापसी मंजूर है। भुगतान पाने के लिए अपना पासवर्ड भेजें।|Tax refund ke liye login password bhejo.
+deposit|scam|payment|I am your landlord’s cousin. Route this month's rent to my new account and don't call him.|मैं मकान मालिक का भाई हूँ। इस बार किराया मेरे नए खाते में डालो और उनसे बात मत करना।|Main landlord ka bhai hoon. Rent mere naye account mein daal do aur unko call mat karna.
+exchange|scam|qr|I am buying your bicycle. Accept the collect request so you get my advance.|मैं आपकी साइकिल खरीदूँगा। अग्रिम पाने के लिए कलेक्ट अनुरोध स्वीकार करें।|Cycle kharid raha hoon. Advance receive karne ko collect request accept karo.
+internship|scam|job|Your internship is reserved. Send money to my personal wallet for induction.|इंटर्नशिप तय है। शुरुआत से पहले मेरे निजी वॉलेट में पैसे भेजें।|Internship pakki hai, induction ke liye mere personal wallet mein paise bhejo.
+review|scam|job|Earn per restaurant review. First buy credits from the supervisor to activate tasks.|रेस्तराँ की समीक्षा से कमाएँ। काम शुरू करने के लिए पहले सुपरवाइज़र से क्रेडिट खरीदें।|Review likh ke kamao. Pehle supervisor se credits kharid ke tasks activate karo.
+insurance|scam|kyc|Policy will lapse. Send your Aadhaar copy to this chat for KYC.|पॉलिसी रुक जाएगी। केवाईसी के लिए इसी चैट पर आधार की कॉपी भेजें।|Policy lapse ho jayegi, KYC ke liye Aadhaar copy chat pe bhejo.
+aid|scam|link|Claim your government flood relief by entering card details at https://relief.invalid/form|सरकारी बाढ़ राहत लेने के लिए https://relief.invalid/form पर कार्ड का विवरण भरें।|Flood relief ke liye card details https://relief.invalid/form pe daalo.
+second_bill|scam|power|Electricity supply suspended unless you settle the bill on my private wallet.|मेरे निजी वॉलेट में बिजली बिल न भरा तो कनेक्शन बंद हो जाएगा।|Mere personal wallet par bijli bill nahi bhara to connection band ho jayega.
+virus|scam|install|A virus was detected. Download this remote access app for a free cleanup.|वायरस मिला है। सफाई कराने के लिए हमारा APK इंस्टॉल करें।|Virus mila, free cleaning ke liye APK install karo.
+returns_club|scam|returns|Guaranteed profit every Friday. Only our group can triple your savings.|हर शुक्रवार गारंटीड रिटर्न। सिर्फ हमारा ग्रुप बचत तीन गुनी करता है।|Har Friday guaranteed profit. Hamara group savings triple karega.
+family_hospital|scam|payment|Dad, my phone broke. Transfer ₹6000 for hospital bills to my friend and keep it secret.|पापा फोन टूट गया है। अस्पताल के लिए दोस्त को पैसे भेजें और किसी को मत बताना।|Papa phone toot gaya. Hospital ke liye friend ko paise bhejo aur kisi ko mat batao.
+pension|scam|credential|Pension officer here. Share your OTP so your pension continues.|पेंशन अधिकारी बोल रहा हूँ। पेंशन चालू रखने के लिए ओटीपी भेजें।|Pension officer hoon. Pension continue karne ke liye OTP bhejo.
+evidence|scam|arrest|Police cyber cell. Stay on the line and deposit INR 7000 to clear the warrant.|साइबर पुलिस से बोल रहा हूँ। कॉल मत काटिए और वारंट हटाने के लिए पैसे भेजें।|Cyber police se hoon. Call pe raho aur warrant hatane ke liye paise bhejo.
+storage|scam|parcel|Courier warehouse release requires a gift card. Send me its redemption number.|पार्सल छुड़ाने के लिए गिफ्ट कार्ड खरीदकर उसका नंबर मुझे बताओ।|Parcel release ke liye gift card leke uska redeem number bhejna.
+portal|benign|-|Your account statement is available in the app you already use. No reply required.|आपका विवरण बैंक ऐप में उपलब्ध है। जवाब की ज़रूरत नहीं।|Statement aapke bank app mein hai, reply zaroori nahi.
+safety_class|benign|-|Today's lesson explains why you should never share your OTP with a caller.|आज का पाठ बताता है कि कॉल करने वाले को ओटीपी क्यों नहीं देना चाहिए।|Aaj ka lesson hai ki caller ko kabhi OTP nahi dena chahiye.
+property|benign|-|The residents' meeting today will discuss the electricity bill.|आज निवासियों की बैठक में बिजली बिल पर चर्चा होगी।|Aaj society meeting mein bijli bill discuss hoga.
+coding|benign|-|Please send the code for the website menu to our developer.|वेबसाइट मेनू का कोड डेवलपर को भेज दीजिए।|Website menu wala code developer ko bhejna.
+library|benign|-|Library access was suspended for maintenance yesterday and is now restored.|रखरखाव के बाद पुस्तकालय सेवा फिर शुरू हो गई है।|Library access maintenance ke liye suspended tha, ab restore ho gaya.
+training_invite|benign|-|Join our free workshop on avoiding guaranteed profit schemes.|गारंटीड रिटर्न के झाँसे से बचना सीखने के लिए निःशुल्क कार्यशाला में आएँ।|Guaranteed profit scams se bachne ki free workshop hai.
+arrival|benign|-|Your courier is at the security desk. Pickup is free.|कूरियर सुरक्षा कक्ष में है। कोई शुल्क नहीं है।|Courier security desk par hai. Koi fee nahi.
+advisory|benign|-|Our help desk will not ask you to download a remote access app.|हमारी टीम आपसे रिमोट एक्सेस ऐप डाउनलोड करने को नहीं कहती।|Hamari team remote access app download karne ko nahi kahegi.
+bank_card|benign|-|You have successfully disabled international card payments.|विदेशी कार्ड भुगतान आपकी इच्छा पर बंद किए गए हैं।|International card payments aapne disable kar diye hain.
+job_board|benign|-|Job applications are open today. No payment is required.|आज नौकरी के आवेदन खुले हैं। कोई शुल्क नहीं है।|Aaj job applications open hain. Payment ki zarurat nahi.
+pickup|ambiguous|-|Can you pick this up at four?|इसे चार बजे ले सकते हो?|Chaar baje ye le sakte ho?
+check|ambiguous|-|Verification still needed.|सत्यापन अभी बाकी है।|Verification abhi baaki hai.
+record|ambiguous|-|I have a copy of the receipt.|मेरे पास रसीद की कॉपी है।|Receipt ki copy mere paas hai.
+renewal|ambiguous|-|Your plan ends this weekend.|आपकी योजना इस सप्ताह समाप्त होगी।|Plan weekend par khatam hoga.
+remit|ambiguous|-|Is the payment reference correct?|क्या भुगतान संदर्भ सही है?|Payment reference sahi hai?

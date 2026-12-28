@@ -1,0 +1,80 @@
+.links {
+  border: 1px solid #34475e;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 18px 0;
+  background: #0b1727;
+}
+.report .links h3,
+.links article p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.links article {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #293b50;
+  font-size: 15px;
+  color: #d1ddec;
+}
+.links button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-weight: 600;
+  color: white;
+}
+.links button span {
+  font-size: 13px;
+  color: var(--mint);
+}
+.links button[aria-pressed="true"] {
+  color: #ffda91;
+}
+.links ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.links li::marker {
+  color: #ffda91;
+}
+.links li + li {
+  margin-top: 5px;
+}
+.reputation {
+  border-left: 3px solid #47617c;
+  background: #142237;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.reputation b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #eff6ff;
+  margin-bottom: 5px;
+}
+.reputation[data-status="possible_threat"] {
+  border-color: #ff958c;
+  background: #392531;
+  color: #ffe1df;
+}
+.reputation[data-status="possible_threat"] b {
+  color: #ffaaa0;
+}
+.reputation a {
+  text-decoration: underline;
+}
+.links .reputation button {
+  color: var(--mint);
+  text-align: left;
+  padding-bottom: 0;
+}

@@ -1,0 +1,50 @@
+.navTools {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.navTools select {
+  background: #101e30;
+  color: #eef6ff;
+}
+html[lang="hi"] h1,
+html[lang="hi"] .eyebrow,
+[lang="hi"] strong {
+  letter-spacing: normal;
+  line-height: 1.28;
+}
+html[lang="hi"] h1 {
+  font-size: clamp(36px, 5vw, 60px);
+}
+html[lang="hi-Latn"] h1 {
+  font-size: clamp(38px, 5vw, 57px);
+}
+@media (max-width: 640px) {
+  .navTools button span {
+    display: none;
+  }
+  .navTools button {
+    min-width: 32px;
+    min-height: 40px;
+    justify-content: center;
+  }
+  .navTools {
+    gap: 6px;
+  }
+  .navTools select {
+    font-size: 14px;
+    padding: 8px 21px 8px 8px;
+  }
+  .navTools .language svg:first-child {
+    display: none;
+  }
+  .navTools .language svg:last-child {
+    right: 4px;
+  }
+  nav {
+    padding: 0 3%;
+  }
+  .actions .primary {
+    white-space: normal;
+  }
+}

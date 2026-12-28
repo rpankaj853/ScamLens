@@ -77,7 +77,9 @@ def test_provider(monkeypatch):
         monkeypatch.setenv(key, "true")
     for mode in ("hybrid", "rules_only"):
         response = post(
-            "urgent share your OTP 123456", explanation_language="hi"
+            "urgent share your OTP 123456",
+            allow_signals=True,
+            explanation_language="hi",
         ).json()
         assert response["mode"] == mode
         assert ("गुप्त कोड" in (response["context"] or "")) == (mode == "hybrid")
@@ -85,11 +87,9 @@ def test_provider(monkeypatch):
 
 
 def test_guardrails(monkeypatch):
-    from collections import deque
 
     import provider
 
-    monkeypatch.setattr(provider, "attempts", deque())
     monkeypatch.setenv("ENABLE_OPENAI", "true")
     monkeypatch.setenv("OPENAI_API_KEY", "fixture")
 
@@ -98,10 +98,70 @@ def test_guardrails(monkeypatch):
         return provider.Priority(leading_signal="credential", supporting_signal="link")
 
     monkeypatch.setattr(provider, "interpret", fake)
-    assert post("urgent").json()["ai_status"] == "insufficient"
+    assert post("urgent", allow_signals=True).json()["ai_status"] == "insufficient"
     for _ in range(6):
-        result = post("urgent share your OTP").json()
+        result = post("urgent share your OTP", allow_signals=True).json()
         assert result["ai_status"] == "unavailable"
         assert result["mode"] == "rules_only"
         assert result["risk"] == "high_risk"
-    assert post("urgent share your OTP").json()["ai_status"] == "limited"
+    assert (
+        post("urgent share your OTP", allow_signals=True).json()["ai_status"]
+        == "limited"
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "action"),
+    [
+        ("📦 Parcel held. Pay ₹20 today", "parcel", "courier app"),
+        ("Job offer! Pay a registration fee", "job", "careers page"),
+        ("Electricity will be disconnected", "power", "previous bill"),
+    ],
+)
+def test_scenarios(text, kind, action):
+    result = post(text).json()
+    hit = next(h for h in result["findings"] if h["id"] == kind)
+    assert text[hit["start"] : hit["end"]].lower() == (
+        "electricity" if kind == "power" else kind
+    )
+    assert hit["technique"] and action in result["actions"][0]
+
+
+def test_neutral_topic():
+    assert post("Your parcel arrived").json()["findings"] == []
+
+
+def test_context_projection(monkeypatch):
+
+    import provider
+
+    monkeypatch.setenv("ENABLE_OPENAI", "true")
+    monkeypatch.setenv("OPENAI_API_KEY", "fixture")
+
+    async def fake(signals):
+        assert signals == ["parcel", "payment", "pressure"]
+        return provider.Priority(leading_signal="parcel", supporting_signal="payment")
+
+    monkeypatch.setattr(provider, "interpret", fake)
+    result = post(
+        "Parcel for demo@example.invalid. Pay ₹10 today",
+        allow_signals=True,
+        explanation_language="hi",
+    ).json()
+    assert result["mode"] == "hybrid" and "डिलीवरी" in result["context"]
+
+
+def test_link_words_do_not_invent_evidence():
+    result = post("Pay ₹25 https://job.invalid/urgent").json()
+    assert [h["id"] for h in result["findings"]] == ["payment", "link"]
+    assert result["risk"] == "suspicious"
+
+
+def test_later_evidence_keeps_offsets():
+    text = "🔔 https://job.invalid/urgent Job offer. Pay ₹25"
+    hit = next(h for h in post(text).json()["findings"] if h["id"] == "job")
+    assert text[hit["start"] : hit["end"]] == "Job"
+
+
+def test_health():
+    assert client.get("/health").json() == {"ok": True}

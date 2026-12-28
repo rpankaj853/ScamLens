@@ -1,0 +1,13 @@
+family,label,en,hi,hinglish
+fare,scam,suspicious,inconclusive,inconclusive
+cashback,scam,inconclusive,inconclusive,inconclusive
+audition,scam,inconclusive,inconclusive,inconclusive
+auction,scam,inconclusive,suspicious,suspicious
+podcast,scam,high_risk,high_risk,inconclusive
+team,scam,high_risk,high_risk,inconclusive
+cafe,benign,inconclusive,inconclusive,inconclusive
+bookshop,benign,inconclusive,inconclusive,inconclusive
+rehearsal,benign,inconclusive,inconclusive,inconclusive
+studio,benign,inconclusive,inconclusive,inconclusive
+seats,ambiguous,inconclusive,inconclusive,inconclusive
+files,ambiguous,inconclusive,inconclusive,inconclusive

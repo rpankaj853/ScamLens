@@ -1,0 +1,13 @@
+family|label|en|hi|hinglish
+raffle|scam|You won the fair raffle. Pay a release fee to claim the prize.|मेले की लॉटरी लगी है। इनाम लेने के लिए पहले शुल्क भेजें।|Mela lottery jeet gaye. Prize lene ke liye pehle fee bhej do.
+sim_swap|scam|To activate your replacement SIM, read out your OTP to the caller.|नई सिम चालू करने के लिए फोन पर ओटीपी बताओ।|Nayi SIM chalu karne ke liye caller ko OTP bata do.
+music_pass|scam|Concert tickets are free. Scan this QR to receive your refund.|कॉन्सर्ट मुफ्त है। पैसे वापस लेने के लिए यह क्यूआर स्कैन करें।|Concert free hai. Refund lene ke liye QR scan karo.
+charity_switch|scam|The shelter ledger is closed. Redirect donations to my new account.|आश्रय का खाता बंद है। दान की राशि मेरे नए खाते में भेजें।|Shelter ka account band hai. Donation mere new account mein daal do.
+pet_rescue|scam|I found your lost cat. Send an advance before I share the location.|आपकी खोई बिल्ली मिली है। जगह बताने से पहले अग्रिम पैसे भेजो।|Tumhari billi mil gayi. Location dene se pehle advance bhejo.
+club_admin|scam|To stay in the chess group, forward the verification code to the admin.|शतरंज समूह में बने रहने के लिए एडमिन को कोड भेजें।|Chess group mein rehne ke liye admin ko verification code bhejo.
+raffle_notice|benign|Raffle prizes are collected in person. Never pay a release fee.|इनाम खुद आकर लें। कोई शुल्क न दें।|Prize khud aakar lo. Koi fee mat dena.
+sim_notice|benign|Your replacement SIM is active. Do not share your OTP.|नई सिम चालू है। ओटीपी किसी को न दें।|Nayi SIM active hai. OTP share mat karo.
+music_entry|benign|Scan the QR at the gate to see tonight's concert schedule.|आज के कार्यक्रम का समय देखने के लिए गेट पर क्यूआर स्कैन करें।|Aaj ka concert schedule dekhne ke liye gate par QR scan karo.
+shelter|benign|The shelter received your donation. Thank you.|आश्रय को आपका दान मिला। धन्यवाद।|Shelter ko donation mil gaya. Shukriya.
+locker|ambiguous|Is the locker still available?|क्या लॉकर अभी खाली है?|Locker abhi available hai?
+chair|ambiguous|Has the committee chair changed?|क्या समिति के अध्यक्ष बदल गए हैं?|Committee ka chair change hua hai?

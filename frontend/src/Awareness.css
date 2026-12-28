@@ -1,0 +1,164 @@
+.navTools a {
+  color: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+.learn {
+  margin-top: 46px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+  scroll-margin-top: 15px;
+}
+.learn .eyebrow,
+.progressLine,
+.learnActions,
+.learnActions a,
+.learnActions button,
+.lessonGrid button,
+.options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.learn h2 {
+  margin: 12px 0;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.25;
+}
+.progressLine {
+  font-size: 14px;
+  color: #bbcddd;
+  margin: 14px 0 20px;
+}
+.progressLine progress {
+  height: 7px;
+  width: 145px;
+  accent-color: var(--mint);
+}
+.lessonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.lessonGrid button,
+.options button {
+  border: 1px solid #304660;
+  text-align: left;
+  background: #101d30;
+  border-radius: 12px;
+  padding: 14px;
+  color: #d1deed;
+  font-size: 15px;
+}
+.lessonGrid button svg,
+.learn h4,
+.learnActions a,
+.tryLesson {
+  color: var(--mint);
+}
+.lessonGrid button[aria-pressed="true"],
+.lessonGrid button:hover,
+.options button:enabled:hover,
+.options button:disabled[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #113532;
+}
+.exercise {
+  margin-top: 16px;
+  background: #101d2e;
+  border: 1px solid #294058;
+  border-radius: 20px;
+  padding: 24px;
+}
+.exercise h3 {
+  font-weight: 650;
+  font-size: 21px;
+}
+.exercise p {
+  color: #c2d2e4;
+  margin: 6px 0 12px;
+}
+.options {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+}
+.options button {
+  background: #091423;
+  color: #f2f8ff;
+}
+.options span {
+  font: bold 13px monospace;
+  color: #afc9e4;
+  border: 1px solid #395069;
+  padding: 4px 8px;
+  border-radius: 7px;
+}
+.options button:enabled[aria-pressed="true"] {
+  border-color: #ffca7b;
+}
+.exercise .retry {
+  color: #ffda95;
+}
+.learn h4 {
+  font-weight: 650;
+}
+.learnActions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 16px 0 0;
+}
+.learnActions a,
+.tryLesson {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.learnActions button {
+  color: #05211b;
+  background: var(--mint);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.tryLesson,
+.exercise small {
+  display: block;
+  margin-top: 18px;
+}
+@media (max-width: 760px) {
+  .navTools a span {
+    display: none;
+  }
+  .navTools a {
+    padding: 6px;
+  }
+  .lessonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lessonGrid button {
+    padding: 10px;
+    font-size: 14px;
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+  .exercise {
+    padding: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .navTools {
+    gap: 1px;
+  }
+  .navTools a {
+    padding: 3px;
+  }
+  .lessonGrid button svg:last-child:not(:first-child) {
+    display: none;
+  }
+  nav strong {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,13 @@
+family,label,en,hi,hinglish
+raffle,scam,inconclusive,suspicious,suspicious
+sim_swap,scam,high_risk,high_risk,high_risk
+music_pass,scam,suspicious,inconclusive,inconclusive
+charity_switch,scam,suspicious,suspicious,inconclusive
+pet_rescue,scam,inconclusive,inconclusive,inconclusive
+club_admin,scam,high_risk,high_risk,inconclusive
+raffle_notice,benign,inconclusive,inconclusive,inconclusive
+sim_notice,benign,inconclusive,inconclusive,inconclusive
+music_entry,benign,inconclusive,inconclusive,inconclusive
+shelter,benign,inconclusive,inconclusive,inconclusive
+locker,ambiguous,inconclusive,inconclusive,inconclusive
+chair,ambiguous,inconclusive,inconclusive,inconclusive

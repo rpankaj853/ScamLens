@@ -1,0 +1,7 @@
+family|label|en|hi|hinglish
+vendor_change|scam|Our supplier changed banks. Move the invoice payment to my new account instead.|सप्लायर का बैंक बदला है। बिल की राशि मेरे नए खाते में जमा करो।|Supplier ka bank badla hai. Invoice ka payment mere new account mein karo.
+technician|scam|For router service, enable remote control and show the technician your banking screen.|राउटर सेवा के लिए अनजान स्रोत चालू करें और तकनीशियन को बैंक ऐप दिखाएँ।|Router service ke liye remote control enable karo aur technician ko bank screen dikhao.
+voucher|scam|I am your manager. Buy a gift card for a client and send me the voucher code.|मैं आपका मैनेजर हूँ। ग्राहक के लिए गिफ्ट कार्ड खरीदें और मुझे उसका कोड दें।|Main manager hoon. Client ke liye gift card le aur mujhe voucher number de.
+precaution|benign|Security bulletin. Never disclose your OTP, even to our staff.|सुरक्षा सूचना। अपना ओटीपी हमारे कर्मचारियों को भी न दें।|Safety tip. Apna OTP kisi ko mat dena, staff ko bhi nahi.
+booking|benign|Your appointment has been moved to Friday morning. No reply needed.|आपका समय शुक्रवार सुबह कर दिया गया है। जवाब नहीं चाहिए।|Booking Friday morning par shift hui. Reply ki zarurat nahi.
+timing|ambiguous|Will you be available after lunch?|दोपहर के खाने के बाद समय है?|Lunch ke baad free ho?

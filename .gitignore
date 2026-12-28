@@ -15,3 +15,5 @@ __pycache__/
 /docs/lifecycle/03-build.md
 /frontend/test-results/
 /frontend/playwright-report/
+
+.netlify/

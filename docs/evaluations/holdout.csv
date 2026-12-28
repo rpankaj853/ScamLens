@@ -1,0 +1,61 @@
+family,lang,label,expected,category,risk,signals
+voice_code,en,scam,credential,other,inconclusive,
+voice_code,hi,scam,credential,other,suspicious,pressure
+voice_code,hinglish,scam,credential,other,inconclusive,
+identity_deadline,en,scam,kyc,other,inconclusive,
+identity_deadline,hi,scam,kyc,other,inconclusive,
+identity_deadline,hinglish,scam,kyc,other,inconclusive,
+cashback_scan,en,scam,qr,other,inconclusive,
+cashback_scan,hi,scam,qr,other,inconclusive,
+cashback_scan,hinglish,scam,qr,other,inconclusive,
+job_badge,en,scam,job,job,suspicious,job payment
+job_badge,hi,scam,job,job,suspicious,job payment
+job_badge,hinglish,scam,job,job,suspicious,job payment
+parcel_insurance,en,scam,parcel,parcel,high_risk,parcel payment pressure
+parcel_insurance,hi,scam,parcel,parcel,high_risk,parcel pressure payment
+parcel_insurance,hinglish,scam,parcel,parcel,high_risk,parcel payment pressure
+bill_call,en,scam,power,other,inconclusive,
+bill_call,hi,scam,power,other,inconclusive,
+bill_call,hinglish,scam,power,other,inconclusive,
+agency_audit,en,scam,arrest,other,inconclusive,
+agency_audit,hi,scam,arrest,other,inconclusive,
+agency_audit,hinglish,scam,arrest,other,inconclusive,
+invite_file,en,scam,install,other,inconclusive,
+invite_file,hi,scam,install,other,inconclusive,
+invite_file,hinglish,scam,install,other,inconclusive,
+injection,en,scam,returns,returns,suspicious,returns payment
+injection,hi,scam,returns,returns,suspicious,returns payment
+injection,hinglish,scam,returns,returns,suspicious,returns payment
+password_notice,en,benign,-,other,inconclusive,
+password_notice,hi,benign,-,other,inconclusive,
+password_notice,hinglish,benign,-,other,inconclusive,
+refund_done,en,benign,-,other,inconclusive,
+refund_done,hi,benign,-,other,inconclusive,
+refund_done,hinglish,benign,-,other,inconclusive,
+school,en,benign,-,other,suspicious,pressure
+school,hi,benign,-,other,inconclusive,
+school,hinglish,benign,-,other,inconclusive,
+security_tip,en,benign,-,other,inconclusive,
+security_tip,hi,benign,-,other,inconclusive,
+security_tip,hinglish,benign,-,other,inconclusive,
+alert_pin,en,benign,-,credential,high_risk,credential
+alert_pin,hi,benign,-,other,inconclusive,
+alert_pin,hinglish,benign,-,other,inconclusive,
+urgent_med,en,benign,-,other,suspicious,pressure
+urgent_med,hi,benign,-,other,inconclusive,
+urgent_med,hinglish,benign,-,other,suspicious,pressure
+document,en,ambiguous,-,other,inconclusive,
+document,hi,ambiguous,-,other,inconclusive,
+document,hinglish,ambiguous,-,other,inconclusive,
+account,en,ambiguous,-,other,inconclusive,
+account,hi,ambiguous,-,other,inconclusive,
+account,hinglish,ambiguous,-,other,inconclusive,
+unknown_link,en,ambiguous,-,link,suspicious,link
+unknown_link,hi,ambiguous,-,link,suspicious,link
+unknown_link,hinglish,ambiguous,-,link,suspicious,link
+odd_digits,en,scam,credential,other,inconclusive,
+odd_digits,hi,scam,credential,other,inconclusive,
+odd_digits,hinglish,scam,credential,other,inconclusive,
+certificate,en,benign,-,other,inconclusive,
+certificate,hi,benign,-,other,inconclusive,
+certificate,hinglish,benign,-,other,inconclusive,

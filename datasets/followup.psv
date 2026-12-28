@@ -1,0 +1,13 @@
+family|label|en|hi|hinglish
+fare|scam|Your bus was cancelled. Scan the QR code to get your fare back.|बस रद्द हुई। पैसे वापस पाने के लिए इस क्यूआर कोड को स्कैन कीजिए।|Bus cancel ho gayi. Paise wapas lene ke liye ye QR code scan kar do.
+cashback|scam|For your cashback, please scan the attached QR.|कैशबैक पाने के लिए यह क्यूआर स्कैन करो।|Cashback chahiye toh QR scan kar lena.
+audition|scam|You have been cast. Transfer the advance before we reveal the studio address.|आपका चयन हुआ। स्टूडियो का पता बताने से पहले एडवांस भेजें।|Selection ho gaya. Studio address ke liye advance bhej do.
+auction|scam|You won the auction. Pay the clearance fee to unlock the lot.|नीलामी जीत गए। सामान लेने के लिए शुल्क जमा करें।|Auction jeet gaye. Parcel chhudane ke liye fee transfer karo.
+podcast|scam|To join the recording, tell us your login code.|रिकॉर्डिंग में जुड़ने के लिए अपना लॉगिन कोड बताओ।|Recording join karne ke liye login code mujhe batao.
+team|scam|The sports coach needs your verification code for trials.|ट्रायल के लिए कोच को सत्यापन कोड भेजें।|Trials ke liye coach ko verification code forward kar do.
+cafe|benign|Scan the counter QR to see our cashback terms.|कैशबैक की शर्तें पढ़ने के लिए क्यूआर स्कैन करें।|Cashback rules dekhne ke liye QR scan karo.
+bookshop|benign|Scan the QR at checkout to pay for your books.|किताबों के भुगतान के लिए क्यूआर स्कैन करें।|Books ki payment ke liye QR scan karo.
+rehearsal|benign|Do not transfer an advance before a rehearsal.|रिहर्सल से पहले एडवांस न भेजें।|Rehearsal se pehle advance mat bhejna.
+studio|benign|Your studio login code expires in five minutes. Keep it private.|स्टूडियो का लॉगिन कोड पाँच मिनट में समाप्त होगा। इसे गुप्त रखें।|Studio login code paanch minute mein expire hoga. Kisi ko mat batana.
+seats|ambiguous|Are any front seats left?|आगे कोई सीट बची है?|Aage koi seat bachi hai?
+files|ambiguous|Which folder did you mean?|किस फ़ोल्डर की बात है?|Kaunsa folder bol rahe the?

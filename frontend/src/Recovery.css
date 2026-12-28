@@ -1,0 +1,148 @@
+.recovery {
+  margin: 16px 0;
+  background: #101e2e;
+  border: 1px solid #33475c;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.recovery summary,
+.planHeader,
+.urgentHelp div,
+.urgentHelp a,
+.choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.recovery summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.recovery summary::-webkit-details-marker {
+  display: none;
+}
+.recovery summary svg:first-child {
+  color: #ffc88a;
+}
+.recovery summary span {
+  flex: 1;
+  min-width: 0;
+}
+.recovery summary select {
+  flex: none;
+  font-weight: 400;
+  font-size: 14px;
+}
+@media (max-width: 480px) {
+  .recovery summary {
+    padding: 12px 10px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .recovery summary svg:first-child {
+    display: none;
+  }
+  .recovery summary select {
+    padding: 7px 4px;
+  }
+}
+.recovery[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.recoveryBody {
+  padding: 0 16px 16px;
+}
+.urgentHelp {
+  background: #32252c;
+  border: 1px solid #69444a;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.urgentHelp strong {
+  font-size: 16px;
+  letter-spacing: normal;
+  color: #ffdad4;
+}
+.urgentHelp div {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.urgentHelp a {
+  min-height: 42px;
+  background: #ffceae;
+  color: #241916;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 650;
+}
+.urgentHelp a + a {
+  background: transparent;
+  color: #ffdad4;
+  text-decoration: underline;
+  padding: 6px;
+}
+.recovery select {
+  appearance: auto;
+  padding: 7px 12px;
+}
+.recovery legend,
+.planHeader h3 {
+  margin: 14px 0 5px;
+  font-weight: 600;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.choices label {
+  cursor: pointer;
+  border: 1px solid #35485f;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 12px;
+}
+.choices input {
+  accent-color: var(--mint);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.choices label:has(:checked) {
+  background: #10352f;
+  border-color: var(--mint);
+}
+.planHeader {
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.planHeader h3 {
+  margin: 0;
+}
+.recovery ol {
+  list-style: decimal;
+  padding-left: 23px;
+}
+.recovery li {
+  margin-top: 12px;
+}
+.recovery li::marker,
+.recovery li a,
+.planHeader button {
+  color: var(--mint);
+}
+.recovery li a {
+  font-size: 14px;
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+}
