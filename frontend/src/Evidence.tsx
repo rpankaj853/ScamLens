@@ -21,7 +21,7 @@ export function Evidence({
   text: string;
   data: EvidenceData;
   index: number;
-  onLookup?: (state: string) => void;
+  onLookup?: (link: number, state: string) => void;
 }) {
   const [active, activate] = useState("");
   const chars = Array.from(text);

@@ -6,6 +6,8 @@ import "./ShareReport.css";
 // Only local descriptions and labels. Never pass the input, screenshot, URL,
 // recovery choices, analysis ID or evidence offsets to an export function.
 type Summary = {
+  reputation: string[];
+  googleWarning: boolean;
   risk: string;
   category: string;
   summary: string;
@@ -24,8 +26,16 @@ export function ShareReport({
   const [notice, setNotice] = useState("");
   const t = (en: string, hi: string, hg: string) => [en, hi, hg][index];
   const title = t("ScamLens report", "ScamLens रिपोर्ट", "ScamLens report");
-  const intro = report.risk + " · " + report.category;
+  const intro =
+    (report.reputation.length
+      ? t("Message risk", "संदेश का जोखिम", "Message risk") + " — "
+      : "") +
+    report.risk +
+    " · " +
+    report.category;
+  const advisory = "https://developers.google.com/safe-browsing/v4/advisory";
   const sections = [
+    { heading: "Google Safe Browsing", lines: report.reputation },
     {
       heading: t("Warning signs", "चेतावनी के संकेत", "Warning signs"),
       lines: [...new Set(report.warnings)],
@@ -48,6 +58,9 @@ export function ShareReport({
     ...sections.map((s) =>
       [s.heading, ...s.lines.map((line) => "• " + line)].join("\n"),
     ),
+    ...(report.googleWarning
+      ? ["Advisory provided by Google — " + advisory]
+      : []),
     disclaimer,
   ].join("\n\n");
   const shareAvailable = typeof navigator.share === "function";
@@ -156,6 +169,16 @@ export function ShareReport({
                 </ul>
               </section>
             ))}
+            {report.googleWarning && (
+              <a
+                href={advisory}
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                Advisory provided by Google
+              </a>
+            )}
             <footer>{disclaimer}</footer>
           </article>
           <div className="reportTools">

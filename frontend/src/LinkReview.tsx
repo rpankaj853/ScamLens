@@ -21,7 +21,7 @@ export function LinkReview({
   text: string;
   data: LinkData;
   index: number;
-  onLookup?: (state: string) => void;
+  onLookup?: (link: number, state: string) => void;
   active: string;
   select: (key: string) => void;
 }) {
@@ -79,7 +79,7 @@ export function LinkReview({
               </p>
             )}
             <Reputation
-              onLookup={onLookup}
+              onLookup={(state) => onLookup?.(n, state)}
               index={index}
               availability={link.reputation_check}
               url={Array.from(text).slice(link.start, link.end).join("")}

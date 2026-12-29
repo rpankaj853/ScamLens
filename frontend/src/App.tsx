@@ -126,7 +126,8 @@ function Report({
   text: string;
   index: number;
 }) {
-  const [lookup, setLookup] = useState("");
+  const [lookups, setLookups] = useState<Record<number, string>>({});
+  const lookup = lookups[0];
   const singleLink =
     data.link_count === 1 &&
     data.risk === "inconclusive" &&
@@ -230,7 +231,9 @@ function Report({
           <p className="border-l-2 border-emerald-400 pl-4">{data.context}</p>
         )}
       <Evidence
-        onLookup={singleLink ? setLookup : undefined}
+        onLookup={(n, status) =>
+          setLookups((previous) => ({ ...previous, [n]: status }))
+        }
         key={data.analysis_id}
         data={data}
         text={text}
@@ -256,6 +259,27 @@ function Report({
         key={"share-" + data.analysis_id}
         index={index}
         report={{
+          reputation: data.links.flatMap((_, n) => {
+            const status = lookups[n];
+            if (status !== "possible_threat" && status !== "no_match")
+              return [];
+            const result =
+              status === "possible_threat"
+                ? ["Possible threat", "संभावित खतरा", "Khatra ho sakta hai"]
+                : [
+                    "No known threat found",
+                    "कोई ज्ञात खतरा नहीं मिला",
+                    "Koi known threat nahi mila",
+                  ];
+            return [
+              ["Link", "लिंक", "Link"][index] +
+                " " +
+                (n + 1) +
+                " — " +
+                result[index],
+            ];
+          }),
+          googleWarning: Object.values(lookups).includes("possible_threat"),
           risk: labels[data.risk][index],
           category: data.category,
           summary: data.summary,

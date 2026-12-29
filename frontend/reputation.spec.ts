@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 for (const [status, prefix, expected] of [
   ["possible_threat", "📎 sample", "Possible threat"],
@@ -34,6 +35,35 @@ for (const [status, prefix, expected] of [
     await expect(page.locator("#result h2")).toHaveText(expected, {
       ignoreCase: true,
     });
+    if (status !== "unavailable") {
+      await page.locator(".openReport").click();
+      const sheet = page.locator(".reportSheet");
+      await expect(sheet).toContainText(
+        status === "possible_threat"
+          ? "Possible threat"
+          : "No known threat found",
+        { timeout: 1500 },
+      );
+      await expect(sheet).not.toContainText("demo.invalid");
+      if (prefix.startsWith("https"))
+        await expect(sheet).toContainText("Link 2");
+      if (prefix.startsWith("Share"))
+        await expect(sheet).toContainText("High risk");
+      const [download] = await Promise.all([
+        page.waitForEvent("download"),
+        page.getByRole("button", { name: "Download .txt" }).click(),
+      ]);
+      const body = await readFile(await download.path(), "utf8");
+      expect(body).toContain(
+        status === "possible_threat"
+          ? "Possible threat"
+          : "No known threat found",
+      );
+      expect(body).not.toMatch(/demo\.invalid|other\.invalid|Share your OTP/);
+      if (status === "possible_threat")
+        expect(body).toContain("Advisory provided by Google");
+      await page.keyboard.press("Escape");
+    }
     await page
       .locator("select[aria-label='Explanation language']")
       .selectOption("hi");
@@ -46,3 +76,18 @@ for (const [status, prefix, expected] of [
     ).toBe(320);
   });
 }
+
+test("short CVV stays masked in the review across languages", async ({
+  page,
+}) => {
+  await page.goto("http://127.0.0.1:5178/");
+  await page.locator("#message").fill("📲 CVV 123 and सीवीवी ४५६");
+  await page.locator(".primary").click();
+  const review = page.locator("#result blockquote");
+  await expect(review).toContainText("CVV ••••");
+  await page
+    .locator("select[aria-label='Explanation language']")
+    .selectOption("hi");
+  await expect(review).toContainText("सीवीवी ••••");
+  await expect(review).not.toContainText(/123|४५६/);
+});
