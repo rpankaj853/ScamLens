@@ -1,4 +1,4 @@
-# ScamLens · Stage 7 release candidate
+# ScamLens · Stage 7 release
 
 [Open the app](https://getscamlens.netlify.app/) · [Public source](https://github.com/rpankaj853/ScamLens) · [Setup](https://github.com/rpankaj853/ScamLens#run-locally)
 
@@ -14,6 +14,6 @@
 
 Rules run without a key. Hybrid review sends filtered cues to OpenAI with consent. Shared network quotas and a service-wide budget limit calls. Classifications can be wrong, OCR can miss words and masking can miss sensitive details. Use synthetic samples for demonstrations. A clean lookup cannot establish sender identity.
 
-## Release candidate status
+## Production status
 
-The public build at 5c61e04 can reset recovery choices made while a request is pending. Wait for the verdict before selecting recovery steps on this build. A local candidate retains the open panel. Verify it on production before final release sign-off.
+The recovery fix shipped in 93bf4b2. All ten post-deployment checks passed on rerun. See the [verification record](../lifecycle/07-ship.md).

@@ -22,3 +22,7 @@ The first production run passed six of nine checks. Three report tests chose a r
 A deterministic delayed-response test reproduced the reset locally. The candidate keeps the open panel mounted. All 33 local Chromium tests, lint and production build passed after the fix. No candidate deployment or GitHub release is claimed.
 
 After approval, publish the candidate and repeat the delayed recovery flow with a synthetic sample. Check that one panel remains, the selected action persists and closing the panel clears it. Recheck the three localized reports. If a regression blocks normal use, restore the prior frontend deployment and verify rules-only analysis before retrying.
+
+## Post-deployment verification
+
+[93bf4b2](https://github.com/rpankaj853/ScamLens/commit/93bf4b270701be7aa45162f4371a8ccde85ffa21) shipped the recovery fix. The public bundle matched the tested build byte for byte. During rollout nine of ten checks passed with one Railway health 502. The full rerun passed all ten after deployment, including the delayed selection, clearing on close and all three original localized report checks.

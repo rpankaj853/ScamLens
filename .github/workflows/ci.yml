@@ -1,0 +1,100 @@
+name: ScamLens CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ENABLE_OPENAI: 'false'
+      ENABLE_CONTEXT: 'false'
+      ENABLE_HYBRID: 'false'
+      ENABLE_SAFE_BROWSING: 'false'
+      PYTHON_DOTENV_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Check tracked files for credentials
+        run: python scripts/check_secrets.py
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.9.24'
+          enable-cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: |
+          uv sync --project backend --locked --python 3.13
+          npm ci --prefix frontend
+      - name: Lint and test API
+        working-directory: backend
+        run: |
+          .venv/bin/ruff check *.py ../scripts
+          .venv/bin/python -m pytest -q --junitxml=../reports/python.xml
+      - name: Replay frozen multilingual fixtures
+        run: bash scripts/replay.sh
+      - name: Lint, test proxy and build Netlify output
+        working-directory: frontend
+        env:
+          RAILWAY_API_ORIGIN: https://scamlens-production.up.railway.app
+        run: |
+          npm run lint
+          node --test edge.test.mjs
+          npm run build
+          node netlify-proxy.mjs
+          test -s dist/_redirects
+          test -s dist/ocr/hin.traineddata.gz
+          test -s dist/ocr/eng.traineddata.gz
+      - name: Install Chromium and Hindi fonts
+        working-directory: frontend
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-core
+      - name: Browser regression tests
+        run: bash scripts/browser-tests.sh
+      - name: Summarize execution
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          mkdir -p reports
+          {
+            echo "### ScamLens CI — $RESULT"
+            echo "Revision $GITHUB_SHA · run $GITHUB_RUN_ID · attempt $GITHUB_RUN_ATTEMPT"
+            echo
+            echo "See the step log for lint, proxy, build and fixture comparison results."
+            for file in reports/*.csv; do
+              if test -f "$file"; then echo "- $(basename "$file") generated"; fi
+            done
+          } | tee reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            reports/summary.md
+            reports/python.xml
+            reports/browser.xml
+            reports/readiness.csv
+            reports/followup.csv
+          retention-days: 14
+          if-no-files-found: error

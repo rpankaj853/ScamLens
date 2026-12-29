@@ -1,6 +1,6 @@
 # Delivery order
 
-Current stage — [Ship](lifecycle/07-ship.md). The site is live. Release verification and Automate remain open. The list below preserves the initial plan.
+Current stage — [Automate](lifecycle/08-automate.md). Stage 7 production checks passed on the full rerun. The list below preserves the initial plan.
 Workshop 26 December 2026. Prioritize early completion. No fixed submission estimate.
 
 1. Review Plan and approve dependencies separately. Confirm component licenses and provider boundaries.

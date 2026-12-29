@@ -104,3 +104,7 @@ The backend uses [v5 URL search](https://developers.google.com/safe-browsing/ref
 Start with [the test baseline](docs/lifecycle/04-test.md), [follow-up comparison](docs/evaluations/followup/comparison.md) and [merged privacy fixes](https://github.com/rpankaj853/ScamLens/pull/1). Passing software tests and correctly classifying unfamiliar messages are different measures. One known miss involves a Hinglish cashback forwarding demand.
 
 Use synthetic fixtures, preserve frozen evaluation data and add a failing test before fixing a defect. Run the checks above. Include the reproduction, privacy impact, evidence and remaining limitations in your PR. Keep credentials, user messages and private challenge exports out of Git.
+
+## Automated checks
+
+[GitHub Actions](https://github.com/rpankaj853/ScamLens/actions) runs lint, tests, a production build, a tracked-file credential check and two frozen multilingual replays. Public health checks use no provider keys. See [automation and maintenance](docs/lifecycle/08-automate.md) for local commands, schedules and evidence retention.
