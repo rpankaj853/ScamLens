@@ -116,12 +116,12 @@ const statusLabels = {
 };
 const languages = ["en", "hi", "hinglish"];
 function Report({
-  site,
+  recoverySite,
   data,
   text,
   index,
 }: {
-  site: string;
+  recoverySite?: string;
   data: Assessment;
   text: string;
   index: number;
@@ -294,7 +294,9 @@ function Report({
           precautions: data.avoid,
         }}
       />
-      <Recovery site={site} key={"help-" + data.analysis_id} index={index} />
+      {recoverySite && (
+        <Recovery site={recoverySite} key={"help-" + data.analysis_id} index={index} />
+      )}
       <small>
         {
           [
@@ -336,6 +338,7 @@ export default function App() {
     [busy, B] = useState(false),
     [error, E] = useState("");
   const data = reports?.[lang];
+  const [keepRecoveryAbove, setKeepRecoveryAbove] = useState(false);
   const [available, setAvailable] = useState<"hybrid" | "context" | null>(null);
   const [consent, setConsent] = useState(false);
   useEffect(() => {
@@ -378,9 +381,13 @@ export default function App() {
       });
       if (!r.ok) throw Error();
       const { translations, ...current } = await r.json();
+      // Keep an open plan mounted so a slow response cannot erase private choices.
+      const openPlan = document.querySelector("details.recovery[open]");
+      setKeepRecoveryAbove(!!openPlan);
       D({ ...translations, [language]: current });
       L(language);
       requestAnimationFrame(() => {
+        if (openPlan?.contains(document.activeElement)) return;
         const report = document.getElementById("result");
         report?.focus({ preventScroll: true });
         report?.scrollIntoView({ block: "start" });
@@ -494,7 +501,9 @@ export default function App() {
             )}
           </p>
         </section>
-        {!data && <Recovery site={site} index={languages.indexOf(lang)} />}
+        {(!data || keepRecoveryAbove) && (
+          <Recovery site={site} index={languages.indexOf(lang)} />
+        )}
         <section className="panel">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <label className="flex gap-2 items-center" htmlFor="message">
@@ -638,7 +647,7 @@ export default function App() {
         {data && (
           <Report
             key={data.analysis_id}
-            site={site}
+            recoverySite={keepRecoveryAbove ? undefined : site}
             data={data}
             text={text}
             index={languages.indexOf(lang)}

@@ -60,3 +60,24 @@ for (const width of [320, 1280]) {
     expect(requests).toEqual([]);
   });
 }
+
+test("an open recovery plan survives an in-flight analysis", async ({ page }) => {
+  await page.goto("http://127.0.0.1:5178/");
+  let release!: () => void;
+  const waiting = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/api/v1/analyses", async (route) => {
+    await waiting;
+    await route.continue();
+  });
+  await page.getByText("Bank KYC").click();
+  await page.locator(".primary").click();
+  const panel = page.locator(".recovery");
+  await panel.locator("summary").click();
+  await panel.getByRole("checkbox").first().check();
+  release();
+  await expect(page.locator("#result")).toBeVisible();
+  await expect(panel).toHaveCount(1);
+  await expect(panel.locator("input").first()).toBeChecked();
+  await panel.locator("summary").click();
+  await expect(panel.locator("input:checked")).toHaveCount(0);
+});
