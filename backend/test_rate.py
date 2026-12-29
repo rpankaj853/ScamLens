@@ -109,6 +109,7 @@ def test_volume_startup(monkeypatch, tmp_path, capsys):
     import launch
 
     fake = Mock()
+    monkeypatch.setattr(launch, "prepare_files", Mock())
     fake.getuid.return_value = 0
     fake.getenv.side_effect = lambda key, default=None: (
         "/data" if key == "RAILWAY_VOLUME_MOUNT_PATH" else default
@@ -127,6 +128,7 @@ def test_volume_startup(monkeypatch, tmp_path, capsys):
     assert [c[0] for c in fake.method_calls] == [
         "getuid",
         "chown",
+        "chmod",
         "setgroups",
         "setgid",
         "setuid",
@@ -137,3 +139,25 @@ def test_volume_startup(monkeypatch, tmp_path, capsys):
     ]
     launch.main()
     assert "existing marker found" in capsys.readouterr().out
+
+
+def test_existing_ledger_permissions(tmp_path, monkeypatch):
+    import os
+
+    import launch
+
+    db = tmp_path / "budget.sqlite3"
+    db.write_bytes(b"preserve")
+    journal = tmp_path / "budget.sqlite3-journal"
+    journal.touch()
+    other = tmp_path / "unrelated"
+    other.touch()
+    (tmp_path / "budget.sqlite3-wal").symlink_to(other)
+    owners = set()
+    monkeypatch.setattr(
+        os, "fchown", lambda fd, uid, gid: owners.add(os.fstat(fd).st_ino)
+    )
+    launch.prepare_files(tmp_path)
+    assert owners == {db.stat().st_ino, journal.stat().st_ino}
+    assert db.read_bytes() == b"preserve"
+    assert db.stat().st_mode & 0o777 == 0o600
