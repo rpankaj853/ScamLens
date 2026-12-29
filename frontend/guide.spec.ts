@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 for (const width of [320, 390, 1280]) {
-  test("message guide " + width, async ({ page }) => {
+  test("message guide " + width, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: width === 320 ? 568 : 850 });
     if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("http://127.0.0.1:5178/");
@@ -33,7 +33,7 @@ for (const width of [320, 390, 1280]) {
           ).toBe("none");
         if (lang === "en" && width !== 320)
           await guide.screenshot({
-            path: "/private/tmp/interactive-" + width + "-" + i + ".png",
+            path: testInfo.outputPath("interactive-" + width + "-" + i + ".png"),
             animations: "disabled",
           });
         if (i < 2) await next.click();
