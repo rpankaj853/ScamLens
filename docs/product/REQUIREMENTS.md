@@ -3,7 +3,7 @@
 - FR04–08. Combine rule findings with validated AI interpretation when available. Show category, risk, exact highlighted spans, manipulation and uncertainty. Support legitimate and unknown cases.
 - FR09–13. Provide actions and cautions in English, Hindi or Hinglish. On provider failure label the limited analysis. Never imply authenticity.
 - FR14. Include synthetic examples, clear/reset and accessible loading, failure and retry states.
-- FR15–18 deferred. Screenshots, reputation lookups, recovery workflows and sharing follow MVP verification.
+- FR15–18 were deferred from the first MVP. The current build includes browser OCR, optional address reputation, recovery steps and local report export. See [the guide](GUIDE.md).
 
 Mobile layout must work at 320 CSS pixels with keyboard navigation, visible focus, reduced motion and non-color risk labels. No persisted messages or body logs. No submitted URL requests.
 

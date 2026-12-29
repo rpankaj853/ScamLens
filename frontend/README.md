@@ -1,32 +1,9 @@
-# React + TypeScript + Vite
+# ScamLens web app
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[Setup and tests](../README.md#run-locally) · [User guide](../docs/product/GUIDE.md) · [API](../docs/architecture/API_DESIGN.md)
 
-Currently, two official plugins are available:
+The React and TypeScript app calls same-origin /api routes. Vite proxies to port 8011 locally. The production build copies OCR worker and language assets into dist/ocr. The Netlify build also runs netlify-proxy.mjs to create the Railway rewrite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The analysis Edge Function handles opted-in requests with the X-ScamLens-AI header. It builds fresh headers with the platform client IP and a server-side proxy secret. Its destination is pinned separately from RAILWAY_API_ORIGIN. If the Railway hostname changes, update both and rerun the [proxy test](edge.test.mjs).
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Keep provider keys on Railway. The shared proxy secret belongs in the production Functions environment and Railway. Never expose credentials through VITE variables. See the [activation guide](../docs/security/Railway-AI.md).

@@ -1,6 +1,6 @@
 # Review
 
-Baseline e8bbc50. Branch review/privacy-and-report-consistency. [Compare changes and find the pull request](https://github.com/rpankaj853/ScamLens/compare/main...review/privacy-and-report-consistency). This is a first-party Codex review. Independent review and merge are pending.
+[PR #1](https://github.com/rpankaj853/ScamLens/pull/1) reviewed a4ca0f9 against e8bbc50. The [Codex bot](https://github.com/rpankaj853/ScamLens/pull/1#issuecomment-8176402064) reported no major issues. The PR merged as 4cb4ad3. Later quota and permission changes were outside this review.
 
 ## Findings and resolutions
 
@@ -17,6 +17,6 @@ Baseline e8bbc50. Branch review/privacy-and-report-consistency. [Compare changes
 - Performance. A 30-request synthetic local FastAPI TestClient run measured 0.96 ms median for a short OTP and CVV message. Excludes network, live providers and OCR. The production entry script measured 94.16 kB gzip.
 - Verification. Backend pytest 230 passed. Ruff passed. Frontend lint and production build passed. Playwright 32 passed after restarting the local API. Regression coverage in backend/test_review.py and frontend/reputation.spec.ts includes Google outcomes, message precedence, link numbering, download contents and multilingual masking.
 
-## Release gates
+## Follow-up
 
-Review the code diff and preview before merging. Recheck with synthetic messages after release. No production deployment or independent reviewer sign-off is claimed here.
+The preview and production checks are recorded in [Document](06-document.md). Independent human sign-off remains unverified.

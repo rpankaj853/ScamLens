@@ -1,6 +1,6 @@
 # ScamLens • activating optional hybrid checks
 
-Keep ENABLE_OPENAI=false until the new code is live on both services. The existing production version does not enforce these per-client limits.
+Keep ENABLE_OPENAI=false until the new code is live on both services. The deployed revision e442d50 includes per-client controls and the SQLite permission repair. These instructions also apply to a new deployment.
 
 ## 1. Deploy the change with AI off
 

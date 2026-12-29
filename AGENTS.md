@@ -1,5 +1,5 @@
 # ScamLens
-Read docs/MASTER_SPEC.md if available locally and the latest lifecycle record before work. Individual India-first challenge project. Workshop 26 December 2026. Build is active. Local Git initialization and initial dependencies approved. Obtain explicit approval before each new stage, dependency install, paid use, commit, push, publication or deployment.
+Read docs/MASTER_SPEC.md if available locally and the latest lifecycle record before work. Individual India-first challenge project. Workshop 26 December 2026. Document is active. See docs/lifecycle/06-document.md for current verification. Preserve the frozen benchmark. Local Git initialization and initial dependencies approved. Obtain explicit approval before each new stage, dependency install, paid use, commit, push, publication or deployment.
 
 Understand → Plan → Build → Test → Review → Document → Ship → Automate. Maintain docs/codex-evidence with actual prompts, outcomes, commands, failures, approvals, model and effort when observable. Never invent telemetry. Preserve private exports outside public history.
 
