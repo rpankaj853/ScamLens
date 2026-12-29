@@ -206,7 +206,7 @@ def apply(
     result.mode = "hybrid"
 
 
-async def classify(result, text, language):
+async def classify(result, text, language, client: str):
     result.ai_status = "unavailable"
     if not enabled():
         return
@@ -221,7 +221,7 @@ async def classify(result, text, language):
     ):
         result.ai_status = "insufficient"
         return
-    if not await asyncio.to_thread(reserve):
+    if not await asyncio.to_thread(reserve, client):
         result.ai_status = "limited"
         return
     try:

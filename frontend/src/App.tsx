@@ -364,7 +364,10 @@ export default function App() {
     try {
       const r = await fetch("/api/v1/analyses", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(consent ? { "X-ScamLens-AI": "1" } : {}),
+        },
         body: JSON.stringify({
           text,
           allow_hybrid: available === "hybrid" && consent,

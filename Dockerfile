@@ -7,4 +7,4 @@ COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project && mkdir /data && chown 10001:10001 /data
 COPY backend/*.py ./
 USER 10001:10001
-CMD ["sh","-c","exec .venv/bin/uvicorn main:app --host 0.0.0.0 --port \"${PORT:-8000}\" --no-access-log"]
+CMD [".venv/bin/python", "launch.py"]

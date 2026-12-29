@@ -8,6 +8,7 @@ from pydantic import ValidationError
 
 import hybrid_api
 import reputation
+from client_limit import client_key
 from engine import Result, Submission, analyze
 from provider import context, context_enabled, contextualize, prioritize
 
@@ -84,12 +85,18 @@ async def process(request: Request, reputation_only: bool):
     result = analyze(data)
     if sum([data.allow_signals, data.allow_context, data.allow_hybrid]) > 1:
         return JSONResponse({"code": "conflicting_modes"}, 422)
+    if not (data.allow_hybrid or data.allow_context or data.allow_signals):
+        return localize(data, result)
+    client = client_key(request)
+    if client is None:
+        result.ai_status = "limited"
+        return localize(data, result)
     if data.allow_hybrid:
-        await hybrid_api.classify(result, data.text, data.explanation_language)
+        await hybrid_api.classify(result, data.text, data.explanation_language, client)
     elif data.allow_context:
-        await contextualize(result, data.text, data.explanation_language)
+        await contextualize(result, data.text, data.explanation_language, client)
     elif data.allow_signals:
-        await prioritize(result, data.explanation_language)
+        await prioritize(result, data.explanation_language, client)
     return localize(data, result)
 
 

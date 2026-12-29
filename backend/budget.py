@@ -1,4 +1,4 @@
-"""Durable reservations for the app's paid calls. No user or message identifiers."""
+"""Durable reservations for the app's paid calls. Short-lived pseudonyms, no raw addresses."""
 
 import os
 import sqlite3
@@ -9,7 +9,7 @@ from time import time
 DEFAULT_DB = Path(__file__).resolve().parent / ".private" / "budget.sqlite3"
 
 
-def reserve() -> bool:
+def reserve(client: str | None = None) -> bool:
     """Commit before dispatch. Timeouts and provider errors still count."""
     try:
         calls = int(os.getenv("SCAMLENS_DAILY_CALLS", "30"))
@@ -30,13 +30,26 @@ def reserve() -> bool:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS reservations (at REAL NOT NULL, micro_usd INTEGER NOT NULL)"
             )
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS client_calls (at REAL NOT NULL, tag TEXT NOT NULL)"
+            )
             now = time()
+            db.execute("DELETE FROM client_calls WHERE at <= ?", (now - 86400,))
+            if client:
+                total, recent = db.execute(
+                    "SELECT count(*), count(CASE WHEN at > ? THEN 1 END) FROM client_calls WHERE tag = ?",
+                    (now - 60, client),
+                ).fetchone()
+                if total >= 5 or recent >= 2:
+                    return False
             db.execute("DELETE FROM reservations WHERE at <= ?", (now - 86400,))
             rows = db.execute("SELECT at,micro_usd FROM reservations").fetchall()
             if len(rows) >= calls or sum(t > now - 60 for t, _ in rows) >= 6:
                 return False
             if limit and sum(amount or cost for _, amount in rows) + cost > limit:
                 return False
+            if client:
+                db.execute("INSERT INTO client_calls VALUES (?,?)", (now, client))
             db.execute("INSERT INTO reservations VALUES (?,?)", (now, cost))
         return True
     except (ValueError, OverflowError, OSError, sqlite3.Error):

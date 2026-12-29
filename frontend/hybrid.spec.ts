@@ -9,6 +9,7 @@ test("hybrid choice is explicit and scoped to the current draft", async ({
   await page.route("**/api/v1/analyses", async (r) => {
     const body = r.request().postDataJSON();
     bodies.push(body);
+    expect(r.request().headers()["x-scamlens-ai"]).toBe(body.allow_hybrid ? "1" : undefined);
     const local = await r.fetch({
       postData: { ...body, allow_context: false, allow_hybrid: false },
     });

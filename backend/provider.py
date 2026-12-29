@@ -103,7 +103,7 @@ async def interpret(signals: list[str]) -> Priority | None:
         return response.output_parsed
 
 
-async def prioritize(result: Result, language: str):
+async def prioritize(result: Result, language: str, client: str):
     if os.getenv("ENABLE_OPENAI") != "true":
         return
     signals = [h.id for h in result.findings]
@@ -113,7 +113,7 @@ async def prioritize(result: Result, language: str):
     result.ai_status = "unavailable"
     if not os.getenv("OPENAI_API_KEY"):
         return
-    if not await asyncio.to_thread(reserve):
+    if not await asyncio.to_thread(reserve, client):
         result.ai_status = "limited"
         return
     try:
@@ -163,7 +163,7 @@ async def read_context(tokens: list[str]) -> Reading | None:
         return response.output_parsed
 
 
-async def contextualize(result: Result, text: str, language: str):
+async def contextualize(result: Result, text: str, language: str, client: str):
     result.ai_status = "unavailable"
     if not context_enabled():
         return
@@ -177,7 +177,7 @@ async def contextualize(result: Result, text: str, language: str):
     ):
         result.ai_status = "insufficient"
         return
-    if not await asyncio.to_thread(reserve):
+    if not await asyncio.to_thread(reserve, client):
         result.ai_status = "limited"
         return
     try:
